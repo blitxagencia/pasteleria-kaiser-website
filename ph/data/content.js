@@ -27,8 +27,9 @@ window.KAISER = {
 
   /* ---- Horario ----
      Fuente: perfil de WhatsApp Business de la propia sucursal,
-     verificado el 2026-08-03; martes a domingo 09:30–20:30 desde el
-     2026-11-05, pedido por Nicolás. Formato 24h. day: 0=domingo .. 6=sábado.
+     verificado el 2026-08-03; martes 12:00–20:30 y miércoles a domingo
+     09:30–20:30 desde el 2026-11-10, corregido por Nicolás (el 5-nov había
+     dado el martes desde las 09:30). Formato 24h. day: 0=domingo .. 6=sábado.
      Cerrado = null.
 
      ⚠️ Antes de tocar esto, confirmarlo contra el WhatsApp Business de
@@ -38,7 +39,7 @@ window.KAISER = {
     placeholder: false,
     dias: {
       1: null,                               // Lun: CERRADO
-      2: { abre: "09:30", cierra: "20:30" }, // Mar
+      2: { abre: "12:00", cierra: "20:30" }, // Mar
       3: { abre: "09:30", cierra: "20:30" }, // Mié
       4: { abre: "09:30", cierra: "20:30" }, // Jue
       5: { abre: "09:30", cierra: "20:30" }, // Vie
@@ -47,7 +48,8 @@ window.KAISER = {
     },
     resumen: [
       { etiqueta: "Lunes", valor: "Cerrado" },
-      { etiqueta: "Martes a domingo", valor: "09:30 – 20:30" },
+      { etiqueta: "Martes", valor: "12:00 – 20:30" },
+      { etiqueta: "Miércoles a domingo", valor: "09:30 – 20:30" },
     ],
   },
 

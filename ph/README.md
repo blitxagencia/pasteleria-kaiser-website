@@ -33,12 +33,15 @@ ph/
 
 ## Horario · REAL y confirmado
 
-**Vigente desde el 2026-11-05**, pedido por Nicolás ese día:
+**Vigente desde el 2026-11-10**, corregido por Nicolás ese día ("yo me equivoqué en darte el
+horario"):
 
 - Lunes: **Cerrado**
-- Martes a domingo: **09:30 – 20:30**
+- Martes: **12:00 – 20:30**
+- Miércoles a domingo: **09:30 – 20:30**
 
-*Antes: martes 12:00 – 20:00, miércoles a sábado 09:00 – 20:00, domingo 11:45 – 19:30
+*Del 2026-11-05 al 10-11 se publicó martes a domingo 09:30 – 20:30, con el martes mal.
+Antes: martes 12:00 – 20:00, miércoles a sábado 09:00 – 20:00, domingo 11:45 – 19:30
 (desde el 2026-08-19). Y antes de eso: martes a sábado 11:45 – 20:00, domingo igual.*
 
 Vive en `data/content.js` → `horario`, y de ahí sale también el indicador "Abierto ahora".
