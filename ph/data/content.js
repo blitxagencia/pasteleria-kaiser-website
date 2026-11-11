@@ -148,7 +148,6 @@ window.KAISER = {
             { n: "Chocopaste", d: "Panqueque de chocolate, mousse de chocolate, manjar puro y crema pastelera.", omite: ["15"], img: "assets/img/carta/chocopaste.jpg" },
             { n: "Choconuez", d: "Panqueque de chocolate, mousse de chocolate, nueces, manjar crema, mermelada de frutillas y ganache.", precios: { "15": 40000, "25": 48500 }, img: "assets/img/carta/choconuez.jpg" },
             { n: "Selva Negra", d: "Panqueque de chocolate, mousse de chocolate, mermelada de frambuesa, chantilly, cerezas y chips de chocolate.", precios: { "25": 48500 }, img: "assets/img/real-selvanegra.jpg" },
-            { n: "Trufa", d: "Panqueque de chocolate remojado en aguardiente, trufa y manjar.", precios: { "25": 48500 }, img: "assets/img/carta/trufa.jpg" },
             { n: "Café", d: "Panqueque de chocolate, mousse de café, mousse de chocolate, chantilly y frambuesas.", precios: { "15": 40000 }, img: "assets/img/carta/cafe.jpg" },
             { n: "Cappuccino", d: "Panqueque de chocolate, mousse de cappuccino, mousse de chocolate y chips de chocolate.", precios: { "15": 40000 }, img: "assets/img/carta/cappuccino.jpg" },
           ],
