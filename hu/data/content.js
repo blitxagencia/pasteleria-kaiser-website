@@ -76,6 +76,18 @@ window.KAISER = {
     "35": 58000, "40": 63000, "50": 69000,
   },
 
+  /* Chocolate premium (don Víctor a Benjamín, 30-nov-2026): la Chocolate, la
+     Trufa, la Choconuez y la Selva Negra van con los precios de Peñaflor desde
+     30 personas; hasta 25 siguen con los de esta escala. La Pasta Almendra no
+     entra: pasa a llegar solo hasta 25, como en Peñaflor (`tope`, mismo día).
+     Rige desde el martes 1-dic-2026; lo encargado antes se cobra al precio
+     con que se encargó (lo cuida el agente). La Chocolate de 50 trae su propio
+     precio, como en Peñaflor ($80.000), con `precios` en el ítem. */
+  escalaTortasPremium: {
+    "10-12": 31500, "15-20": 38000, "25": 47500, "30": 58000,
+    "35": 64000, "40": 70000, "50": 77000,
+  },
+
   /* La torta baja en azúcar tiene su propio precio y solo dos tamaños (lista
      del 27-oct: "10 per" y "25 per"; la de 10 es la misma 10-12 de las demás). */
   escalaBajaAzucar: { "10-12": 39000, "25": 59000 },
@@ -121,7 +133,7 @@ window.KAISER = {
     {
       id: "tortas",
       titulo: "Tortas",
-      nota: "Precio según cantidad de personas, el mismo para todos los sabores. Consulta tamaños en la tabla más abajo. También disponible por trozo: torta $4.000 · pie o kuchen $3.200 · Cheesecake New York $3.500.",
+      nota: "Precio según cantidad de personas, el mismo para todos los sabores, salvo las de chocolate premium desde 30 personas. Consulta tamaños en la tabla más abajo. También disponible por trozo: torta $4.000 · pie o kuchen $3.200 · Cheesecake New York $3.500.",
       img: "assets/img/torta-panqueque.jpg",
       grupos: [
         {
@@ -146,16 +158,23 @@ window.KAISER = {
           nombre: "Tortas de chocolate",
           precio: "escalaTortas",
           items: [
-            { n: "Choconuez", d: "Panqueque con trocitos de nueces, mousse de chocolate, mousse de manjar y mermelada de frutilla." },
-            { n: "Trufa", d: "Panqueque de chocolate con trufa, manjar y licor en la trufa (esencia de whisky y un toque de aguardiente).", img: "assets/img/torta-chocolate.jpg" },
             { n: "Menta", d: "Panqueque de chocolate con mousse de chocolate, crema de menta, crema de capuchino y chips de chocolate." },
             { n: "Chocopaste", d: "Panqueque de chocolate con manjar, crema pastelera y mousse de chocolate." },
-            { n: "Chocolate", d: "Panqueque de chocolate con mousse de chocolate y mermelada de frambuesa." },
-            { n: "Selva Negra", d: "Panqueque de chocolate, mousse de chocolate, mermelada de frambuesa y crema chantilly con cerezas." },
             { n: "Café", d: "Panqueque de chocolate, crema de café, mermelada de frambuesa, mousse de chocolate con crema chantilly con frambuesa natural." },
             { n: "Diplomática", d: "Panqueque de chocolate, crema chantilly y crema pastelera mezclada, y mermelada de frambuesa." },
-            { n: "Pasta Almendra", d: "Panqueque de chocolate con mousse de chocolate, pasta de almendra y mermelada de naranja." },
+            { n: "Pasta Almendra", d: "Panqueque de chocolate con mousse de chocolate, pasta de almendra y mermelada de naranja.", tope: "25" },
             { n: "Capuchino", d: "Panqueque de chocolate con mousse de chocolate y crema de capuchino con chips de chocolate." },
+          ],
+        },
+        {
+          nombre: "Tortas de chocolate premium",
+          precio: "escalaTortasPremium",
+          nota: "Recetas con más relleno e ingredientes especiales: hasta 25 personas, el mismo precio que todas; desde 30 personas, su propio precio.",
+          items: [
+            { n: "Chocolate", d: "Panqueque de chocolate con mousse de chocolate y mermelada de frambuesa.", precios: { "50": 80000 } },
+            { n: "Trufa", d: "Panqueque de chocolate con trufa, manjar y licor en la trufa (esencia de whisky y un toque de aguardiente).", img: "assets/img/torta-chocolate.jpg" },
+            { n: "Choconuez", d: "Panqueque con trocitos de nueces, mousse de chocolate, mousse de manjar y mermelada de frutilla." },
+            { n: "Selva Negra", d: "Panqueque de chocolate, mousse de chocolate, mermelada de frambuesa y crema chantilly con cerezas." },
           ],
         },
         {

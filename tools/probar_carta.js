@@ -189,7 +189,7 @@ const buscarHu = (n, secId) => {
   throw new Error("hu: no existe el producto " + n);
 };
 // Las opciones del carrito salen del buildOpts real, con todo lo que usa.
-const fnsHu = ["clp", "scaleObj", "scaleRange", "tamanosPermitidos", "parseCLP", "minUnits", "allowsMix", "buildOpts"];
+const fnsHu = ["clp", "scaleObj", "mergedScale", "scaleRange", "tamanosPermitidos", "parseCLP", "minUnits", "allowsMix", "buildOpts"];
 const huFns = new Function("D", fnsHu.map((n) => hu.extraer(n, true)).join(";\n") +
   "; return {" + fnsHu.join(",") + "};")(hu.D);
 const opcionesHu = (n) => { const [it, gr] = buscarHu(n, "kuchen"); return huFns.buildOpts(it, gr.precio, gr.nota)
@@ -203,8 +203,38 @@ ok(hu.D.tamanos.every((t) => hu.D.escalaTortas[t.personas]), "hu · cada fila de
 
 const tortasHu = hu.D.carta.find((s) => s.id === "tortas");
 for (const gr of tortasHu.grupos)
-  if (gr.nombre !== "Torta baja en azúcar")
+  if (gr.nombre !== "Torta baja en azúcar" && gr.nombre !== "Tortas de chocolate premium")
     ok(gr.precio === "escalaTortas", `hu · ${gr.nombre}: mismo precio que todas (por tamaño, no por sabor)`);
+
+// Chocolate premium (don Víctor, 30-nov-2026): los precios de Peñaflor desde 30 personas, para
+// la Chocolate, la Trufa, la Choconuez y la Selva Negra; hasta 25, los de todas. La Pasta
+// Almendra no entra (en Peñaflor llega hasta 25) y sigue con el precio de todas.
+{
+  const gr = tortasHu.grupos.find((g) => g.nombre === "Tortas de chocolate premium");
+  ok(gr && gr.precio === "escalaTortasPremium", "hu · existe el grupo chocolate premium con su escala");
+  ok(gr && gr.items.map((i) => i.n).join(",") === "Chocolate,Trufa,Choconuez,Selva Negra",
+     "hu · chocolate premium: solo Chocolate, Trufa, Choconuez y Selva Negra (" + (gr ? gr.items.map((i) => i.n) : "") + ")");
+  const pe = cargar("pe");
+  for (const k of ["30", "35", "40", "50"])
+    ok(hu.D.escalaTortasPremium[k] === pe.D.escalaTortasPremium[k],
+       `hu · premium de ${k} personas igual que Peñaflor: ${hu.D.escalaTortasPremium[k]}`);
+  for (const k of ["10-12", "15-20", "25"])
+    ok(hu.D.escalaTortasPremium[k] === hu.D.escalaTortas[k], `hu · premium de ${k}: el precio de todas`);
+  const opc = (n) => { const [it, g] = buscarHu(n, "tortas"); return huFns.buildOpts(it, g.precio, g.nota)
+    .map((o) => o.label + " " + o.price).sort().join(" | "); };
+  ok(/50 personas 80000/.test(opc("Chocolate")) && /30 personas 58000/.test(opc("Chocolate")),
+     "hu · Chocolate premium: 30 a $58.000 y 50 a $80.000, como en Peñaflor (es " + opc("Chocolate") + ")");
+  for (const n of ["Trufa", "Choconuez", "Selva Negra"])
+    ok(/40 personas 70000/.test(opc(n)) && /50 personas 77000/.test(opc(n)) && /25 personas 47500/.test(opc(n)),
+       `hu · ${n} premium: 25 a $47.500, 40 a $70.000, 50 a $77.000 (es ${opc(n)})`);
+  for (const n of ["Chocopaste", "Menta"])
+    ok(/30 personas 53000/.test(opc(n)) && /50 personas 69000/.test(opc(n)), `hu · ${n}: sigue con el precio de todas`);
+  ok(opc("Pasta Almendra") === "10-12 personas 31500 | 15-20 personas 38000 | 25 personas 47500",
+     "hu · Pasta Almendra: solo hasta 25, como en Peñaflor (es " + opc("Pasta Almendra") + ")");
+  const veces = (n) => tortasHu.grupos.reduce((a, g) => a + g.items.filter((i) => i.n === n).length, 0);
+  for (const n of ["Chocolate", "Trufa", "Choconuez", "Selva Negra"])
+    ok(veces(n) === 1, `hu · ${n} aparece una sola vez en la carta (no en las dos listas)`);
+}
 {
   const [it, gr] = buscarHu("Torta baja en azúcar");
   const sc = hu.tamanos(it, gr.precio);

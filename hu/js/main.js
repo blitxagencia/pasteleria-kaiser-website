@@ -18,10 +18,33 @@
 
   function scaleObj(name) {
     if (name === "escalaTortas") return D.escalaTortas;
+    if (name === "escalaTortasPremium") return D.escalaTortasPremium;
     if (name === "escalaHelada") return D.escalaHelada;
     if (name === "escalaBizcocho") return D.escalaBizcocho;
     if (name === "escalaBajaAzucar") return D.escalaBajaAzucar;
     return null;
+  }
+
+  // Traído de Peñaflor el 30-nov-2026, con la chocolate premium: la escala del
+  // grupo es solo el valor por defecto. `precios: { "50": 80000 }` pisa esos
+  // tamaños (la Chocolate de 50) y `tope: "25"` corta los mayores. Es el único
+  // lugar donde se resuelven los tamaños de una torta: el carrito y el rango
+  // del título salen de aquí.
+  function mergedScale(it, scaleName) {
+    var base = scaleObj(scaleName);
+    if (!base) return null;
+    if (!it || (!it.precios && !it.tope)) return base;
+    var out = {};
+    Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+    if (it.precios) Object.keys(it.precios).forEach(function (k) { out[k] = it.precios[k]; });
+    if (it.tope) {
+      Object.keys(out).forEach(function (k) {
+        // parseInt y no Number: hay escalas con llaves tipo "10-12".
+        var n = parseInt(k, 10);
+        if (!isNaN(n) && n > Number(it.tope)) delete out[k];
+      });
+    }
+    return out;
   }
 
   function scaleRange(obj) {
@@ -64,7 +87,7 @@
 
   function buildOpts(it, scaleName, nota) {
     if (scaleName) {
-      var sc = scaleObj(scaleName);
+      var sc = mergedScale(it, scaleName);
       return tamanosPermitidos(it, sc).map(function (k) { return { label: k + " personas", price: sc[k], units: 0 }; });
     }
     if (it.precioFijo) {
@@ -169,7 +192,19 @@
 
   function renderGrupo(gr) {
     var precio = "";
-    if (gr.precio) { var o = scaleObj(gr.precio); if (o) precio = '<span class="g-precio">' + scaleRange(o) + "</span>"; }
+    // El rango del título sale de lo que cobra cada torta del grupo, no de la
+    // escala pelada: si una vale más (la Chocolate de 50 premium), el título
+    // tiene que incluirla o miente. Por tamaño queda el precio más alto.
+    if (gr.precio) {
+      var o = null;
+      gr.items.forEach(function (it) {
+        var sc = mergedScale(it, gr.precio);
+        if (!sc) return;
+        o = o || {};
+        Object.keys(sc).forEach(function (k) { if (!(k in o) || sc[k] > o[k]) o[k] = sc[k]; });
+      });
+      if (o) precio = '<span class="g-precio">' + scaleRange(o) + "</span>";
+    }
     var nota = gr.nota ? '<p class="grupo-nota">' + gr.nota + "</p>" : "";
     var items = gr.items.map(function (it) { return renderItem(it, gr.nombre, gr.precio, gr.nota); }).join("");
     return '<div class="grupo"><div class="grupo-head"><h3>' + gr.nombre + "</h3>" + precio + "</div>" +
@@ -185,7 +220,7 @@
     return '<div class="tamanos"><h4>Tamaños y precios de las tortas</h4>' +
       '<div class="tamanos-scroll"><table><thead><tr><th>Personas</th><th>Forma</th><th>Tamaño</th><th>Precio</th></tr></thead>' +
       "<tbody>" + rows + "</tbody></table></div>" +
-      '<p class="grupo-nota" style="margin-top:.8rem">El mismo precio para todos los sabores: panqueque, chocolate, mil hojas, heladas y bizcocho. La torta baja en azúcar tiene su propio precio, solo en 10-12 y 25 personas.</p></div>';
+      '<p class="grupo-nota" style="margin-top:.8rem">El mismo precio para todos los sabores: panqueque, chocolate, mil hojas, heladas y bizcocho. Desde 30 personas, las de chocolate premium (Chocolate, Trufa, Choconuez y Selva Negra) tienen su propio precio. La torta baja en azúcar tiene su propio precio, solo en 10-12 y 25 personas.</p></div>';
   }
 
   function renderCarta() {
