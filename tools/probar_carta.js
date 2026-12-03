@@ -172,6 +172,15 @@ for (const nombre of ["Torta de Durazno", "4 Leches de Bizcocho", "Torta de Piñ
 for (const nombre of ["Torta Tropical", "Red Velvet"])
   ok("15" in escalaPe(nombre), `pe · ${nombre}: desde octubre sí viene en 15 personas`);
 ok(escalaPe("Red Velvet")["10"] === 32500, "pe · Red Velvet: 10p debe costar 32500");
+/* La encargada, por audio el 2-dic-2026. */
+ok(JSON.stringify(escalaPe("Cappuccino")) === '{"10":30500,"15":35500,"25":42500}',
+   "pe · Cappuccino: 10p 30500, 15p 35500 y 25p 42500 (antes la de 10 decía 32500)");
+ok(JSON.stringify(escalaPe("Torta de Piña")) === '{"25":42000}',
+   "pe · Torta de Piña: por ahora solo de 25 personas");
+ok(!(pe.D.carta || []).some((sec) => (sec.grupos || []).some((gr) => (gr.items || []).some((it) => /pasta de almendra/i.test(it.n)))),
+   "pe · la Pasta de Almendras ya no se hace: salió de la carta, también del trozo");
+ok(!/m[ií]nimo 50/i.test(((pe.D.carta || []).flatMap((sec) => sec.grupos || []).find((gr) => gr.nombre === "Postres Individuales") || {}).nota || "x mínimo 50"),
+   "pe · Postres Individuales: por caja de 6 o 12, sin el 'mínimo 50 unidades'");
 for (const nombre of ["Menta", "Torta de Frutas", "Torta Sin Azúcar Semifrío"])
   ok(JSON.stringify(escalaPe(nombre)) === "{}", `pe · ${nombre}: sin precio en la lista de octubre, no se vende por el carrito`);
 ok(JSON.stringify(escalaPe("Manjar Nuez")) === '{"10":30500,"15":35500,"25":42500,"30":54000,"50":72000}',

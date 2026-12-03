@@ -72,8 +72,9 @@ window.KAISER = {
      La escala es solo el valor por defecto del grupo. Cada torta puede traer
      `precios: { "50": 65000 }` (pisa esos tamaños), `omite: ["15"]` (no viene
      en ese tamaño) o `tope: "25"` (no pasa de ahí). Los lee `mergedScale()` en
-     js/main.js. La premium es de Chocolate, Trufa, Choconuez, Selva Negra y
-     Pasta de Almendras, y la Mil Hojas Frambuesa la trae como `precios`. */
+     js/main.js. La premium es de Chocolate, Trufa, Choconuez y Selva Negra, y
+     la Mil Hojas Frambuesa la trae como `precios`. La Pasta de Almendras salió
+     el 2-dic-2026: la sucursal dejó de hacerla (la encargada, por audio). */
   escalaTortas: {
     "10": 30500, "15": 35500, "25": 42500, "30": 54000,
     "35": 59000, "40": 65000, "50": 72000,
@@ -159,7 +160,7 @@ window.KAISER = {
           items: [
             { n: "Chocopastelera (Chocopaste)", d: "Panqueque de chocolate, rellena con mousse de chocolate, manjar puro y crema pastelera.", img: "assets/img/carta/chocopaste.jpg" },
             { n: "Café", d: "Panqueques de chocolate, rellena con mousse de café con mermelada de frambuesa, mousse de chocolate, crema chantilly y frambuesas naturales.", img: "assets/img/carta/cafe.jpg" },
-            { n: "Cappuccino", d: "Panqueque de chocolate, rellena con mousse de cappuccino, mousse de chocolate y chips de chocolate.", precios: { "10": 32500 }, tope: "25", img: "assets/img/carta/cappuccino.jpg" },
+            { n: "Cappuccino", d: "Panqueque de chocolate, rellena con mousse de cappuccino, mousse de chocolate y chips de chocolate.", tope: "25", img: "assets/img/carta/cappuccino.jpg" },
             { n: "Diplomática", d: "Panqueque de chocolate, rellena con crema diplomática (mezcla de crema chantilly y crema pastelera) y mermelada de frambuesa, cubierta con merengue.", precios: { "25": 42000 }, tope: "25", img: "assets/img/carta/diplomatica.jpg" },
             { n: "Menta", d: "Panqueque de chocolate, rellena con mousse de chocolate, mousse de menta, mousse de cappuccino y chips de chocolate. Precio por confirmar: consúltalo por WhatsApp.", omite: ["10", "15", "25", "30", "35", "40", "50"] },
             { n: "Cheesecake de Berries", d: "Panqueque de chocolate, rellena con mousse de queso philadelphia y chips de chocolate, cubierta con arándanos y frambuesas.", precios: { "10": 32500, "15": 41500, "25": 48500 }, img: "assets/img/cheesecake.jpg", tope: "25" },
@@ -174,7 +175,6 @@ window.KAISER = {
             { n: "Trufa", d: "Panqueque de chocolate, remojo de agua ardiente, rellena con trufa y manjar.", img: "assets/img/carta/trufa.jpg" },
             { n: "Choconuez", d: "Panqueques de chocolate, rellena con mousse de chocolate, nueces, manjar crema y mermelada de frutillas, cubierta con ganache de chocolate.", img: "assets/img/carta/choconuez.jpg" },
             { n: "Selva Negra", d: "Panqueque de chocolate, rellena con mousse de chocolate, mermelada de frambuesa, crema chantilly y cerezas, cubierta con crema chantilly, cerezas y chips de chocolate.", img: "assets/img/carta/selva-negra.jpg" },
-            { n: "Pasta de Almendras", d: "Panqueque de chocolate, rellena con mousse de chocolate, pasta de almendras, y mermelada de naranja.", tope: "25", img: "assets/img/carta/pasta-almendras.jpg" },
           ],
         },
         {
@@ -211,7 +211,7 @@ window.KAISER = {
         {
           nombre: "Tortas de bizcocho",
           precio: "escalaBizcocho",
-          nota: "Disponible hasta 25 personas. La de Durazno, la 4 Leches de Bizcocho y la de Piña no vienen en 15 personas.",
+          nota: "Disponible hasta 25 personas. La de Durazno y la 4 Leches de Bizcocho no vienen en 15 personas, y la de Piña por ahora se hace solo de 25.",
           items: [
             { n: "Carrot Cake", d: "Bizcocho de zanahorias con nueces, rellena con manjar y frosting de queso philadelphia.", precios: { "10": 32500, "15": 41500, "25": 48500 }, img: "assets/img/carta/carrot-cake.jpg" },
             { n: "Bizcocho de Chocolate", d: "Bizcocho de chocolate, rellena con manjar y ganache de chocolate." },
@@ -219,7 +219,7 @@ window.KAISER = {
             { n: "Red Velvet", d: "Bizcocho rojo, relleno con manjar y cream cheese.", precios: { "10": 32500, "15": 41500, "25": 48500 }, img: "assets/img/carta/red-velvet.jpg" },
             { n: "Torta de Durazno", d: "Bizcocho de vainilla, relleno con duraznos, remojo y manjar crema.", omite: ["15"] },
             { n: "4 Leches de Bizcocho", d: "Bizcocho de vainilla, manjar y frambuesas, con remojo de 4 leches.", precios: { "10": 32500, "25": 48500 }, omite: ["15"] },
-            { n: "Torta de Piña", d: "Bizcocho con crema chantilly y trocitos de piña.", precios: { "25": 42000 }, omite: ["15"] },
+            { n: "Torta de Piña", d: "Bizcocho con crema chantilly y trocitos de piña.", precios: { "25": 42000 }, omite: ["10", "15"] },
           ],
         },
         {
@@ -244,7 +244,7 @@ window.KAISER = {
           nota: "Solo venta en el local, no se encargan.",
           items: [
             { n: "Trozo de torta", d: "$3.600" },
-            { n: "Trozo de Chocolate, Bizcocho de Chocolate, Trufa, Hoja Frambuesa, Choconuez, Pasta de Almendras, Selva Negra o Red Velvet", d: "$3.800" },
+            { n: "Trozo de Chocolate, Bizcocho de Chocolate, Trufa, Hoja Frambuesa, Choconuez, Selva Negra o Red Velvet", d: "$3.800" },
           ],
         },
       ],
@@ -394,7 +394,7 @@ window.KAISER = {
         },
         {
           nombre: "Postres Individuales",
-          nota: "Pedido mínimo 50 unidades. Postres de 160 cc, en 6 variedades: panacota con coulis de frambuesa · mousse de pie de limón · tiramisú · mousse de maracuyá · manjarate · suspiro limeño. Precio por caja: 6 unidades $16.990 · 12 unidades $29.990.",
+          nota: "Se venden por caja, de 6 o de 12 unidades: el mínimo es una caja de 6. Postres de 160 cc, en 6 variedades: panacota con coulis de frambuesa · mousse de pie de limón · tiramisú · mousse de maracuyá · manjarate · suspiro limeño. Precio por caja: 6 unidades $16.990 · 12 unidades $29.990.",
           items: [
             { n: "Postres individuales surtidos", d: "Caja de 6 unidades: $16.990 · Caja de 12 unidades: $29.990.", img: "assets/img/carta/postres-individuales.jpg" },
           ],
