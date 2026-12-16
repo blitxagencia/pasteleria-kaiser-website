@@ -262,6 +262,15 @@ for (const gr of tortasHu.grupos)
      "hu · Bizcocho Zanahoria: solo 10-12, 15-20 y 25 personas (es " + opc + ")");
 }
 
+// La Bizcocho Chocolate tambien llega solo hasta 25 (Huechuraba, 16-dic): el agente
+// le cotizo una de 30 a $53.000 a una clienta.
+{
+  const [it, gr] = buscarHu("Bizcocho Chocolate", "tortas");
+  const opc = huFns.buildOpts(it, gr.precio, gr.nota).map((o) => o.label + " " + o.price).sort().join(" | ");
+  ok(opc === "10-12 personas 31500 | 15-20 personas 38000 | 25 personas 47500",
+     "hu · Bizcocho Chocolate: solo 10-12, 15-20 y 25 personas (es " + opc + ")");
+}
+
 for (const n of ["Pie Limón", "Pie de Maracuyá", "Kuchen de Nuez"])
   ok(opcionesHu(n) === "Chico (6 a 8 trozos) 19500 | Grande (10 a 12 trozos) 26000", `hu · ${n}: ${opcionesHu(n)}`);
 ok(opcionesHu("Cheesecake de Frutos Rojos") === "Chico (8 trozos) 21000 | Grande (10 a 12 trozos) 27000",
