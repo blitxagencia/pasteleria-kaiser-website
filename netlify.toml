@@ -1,2 +1,7 @@
 [build]
   publish = "."
+  # Las pruebas de las tres cartas corren ANTES de publicar. Si fallan, Netlify
+  # no publica y el sitio sigue como estaba (16-dic). Importa desde que el
+  # editor del panel del agente puede hacer commits a los content.js: un
+  # cambio que rompe una carta se queda en el repo, no sale al aire.
+  command = "node tools/probar_carta.js --estructura"

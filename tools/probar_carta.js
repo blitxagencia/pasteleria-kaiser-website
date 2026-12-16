@@ -27,8 +27,23 @@ const fs = require("fs");
 const path = require("path");
 const raiz = path.join(__dirname, "..");
 
-let fallos = 0, revisados = 0, conTope = 0;
-const ok = (c, m) => { revisados++; if (!c) { fallos++; console.log("FALLA: " + m); } };
+// Dos clases de prueba (16-dic). Las de ESTRUCTURA miran que el sitio funcione:
+// que cada content.js cargue, que el carrito respete tope/omite/precios. Las de
+// VALORES fijan precios exactos de una lista ("la Zanahoria de 10-12 vale
+// 31500"), y sirven para revisar a mano una lista nueva.
+//
+// Netlify corre esto con --estructura antes de publicar: ahí un valor fijo que
+// no calza es solo un AVISO. Si no, cada cambio legítimo de precio hecho desde
+// el editor del panel del agente quedaría bloqueado por la prueba que fija el
+// precio anterior. Lo que sí bloquea es lo que rompería el sitio.
+const ESTRUCTURA = process.argv.includes("--estructura");
+let fallos = 0, revisados = 0, conTope = 0, avisos = 0, fase = "estructura";
+const ok = (c, m) => {
+  revisados++;
+  if (c) return;
+  if (ESTRUCTURA && fase === "valores") { avisos++; console.log("AVISO (valor fijo): " + m); }
+  else { fallos++; console.log("FALLA: " + m); }
+};
 
 function cargar(suc, mainAlternativo) {
   const window = {};
@@ -103,6 +118,8 @@ for (const suc of ["ph", "pe", "hu"]) {
   }
 }
 
+fase = "valores";
+try {
 /* --- Casos concretos de Padre Hurtado, contra las láminas del 22-oct-2026
        (antes, el catálogo del 8-sep). Desde el 22-oct llega hasta 30 personas. --- */
 const ph = cargar("ph");
@@ -338,6 +355,15 @@ ok(enSitioHu.length === Object.keys(COCTEL_HU).length && Object.keys(COCTEL_HU).
   ok(/temporada/.test(cabra.d) && /disponibilidad/.test(cabra.d), "hu · bruscheta de queso de cabra: solo de temporada");
 }
 
+} catch (e) {
+  // Con --estructura, un producto que ya no existe (lo sacaron desde el editor)
+  // no puede tumbar la publicación: es un aviso. Sin la marca, falla como antes.
+  if (!ESTRUCTURA) throw e;
+  avisos++;
+  console.log("AVISO (valor fijo): " + e.message);
+}
+fase = "estructura";
+
 /* --- El carrito guardado en el celular toma los precios de hoy (cartLoad) ---
    El carrito se guarda con los precios del día en que se armó. Un carrito armado antes
    del 27-oct, abierto después, seguía mostrando $43.500 por una torta de 25 personas que
@@ -376,4 +402,5 @@ for (const suc of ["ph", "pe", "hu"]) {
 }
 
 console.log(`\n${revisados - fallos}/${revisados} comprobaciones OK · ${conTope} productos con tope en las 3 sucursales`);
+if (avisos) console.log(`${avisos} avisos de valores fijos (no bloquean con --estructura)`);
 if (fallos) process.exit(1);
