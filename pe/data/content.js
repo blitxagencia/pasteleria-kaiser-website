@@ -138,7 +138,7 @@ window.KAISER = {
           nombre: "Tortas de panqueque",
           precio: "escalaTortas",
           items: [
-            { n: "Naranja Manjar", d: "Panqueque de vainilla, rellena con salsa de naranja y manjar.", tope: "30", img: "assets/img/carta/naranja-manjar.jpg" },
+            { n: "Naranja Manjar", d: "Panqueque de vainilla, rellena con salsa de naranja y manjar.", precios: { "30": 55000 }, tope: "30", img: "assets/img/carta/naranja-manjar.jpg" },
             { n: "Manjar Nuez", d: "Panqueques de vainilla, rellena manjar crema y nueces, cubierta con ganache de chocolate.", omite: ["35", "40"], img: "assets/img/carta/manjar-nuez.jpg" },
             { n: "Nuez Lúcuma", d: "Panqueques de vainilla, rellena con manjar, nueces y crema chantilly con pulpa de lúcuma.", tope: "30" },
             { n: "Tres Sabores", d: "Panqueque de chocolate, rellena con manjar crema, crema pastelera, crema chantilly y frambuesas naturales.", precios: { "30": 56000, "35": 61000, "40": 68000, "50": 74000 }, img: "assets/img/carta/tres-sabores.jpg" },
