@@ -217,6 +217,24 @@ window.KAISER = {
       ],
     },
 
+    /* ---------- CAFETERÍA ---------- */
+    {
+      id: "cafeteria",
+      titulo: "Cafetería",
+      nota: "Atendemos en la mesa. Los miércoles, el café es 2x1, solo para consumir en el local.",
+      grupos: [
+        {
+          nombre: "Cafetería",
+          items: [
+            { n: "Helado artesanal", d: "Helado artesanal.", precioFijo: "1 bolita $3.500 · 2 bolitas $4.000" },
+            { n: "Waffle con helado", d: "Waffle con helado.", precioFijo: "$7.000" },
+            { n: "Ciabatta", d: "Ciabatta.", precioFijo: "$7.300" },
+            { n: "Iced coffee", d: "Iced coffee.", precioFijo: "Desde $3.500" },
+          ],
+        },
+      ],
+    },
+
     /* ---------- COCTELERÍA ---------- */
     {
       id: "cocteleria",
